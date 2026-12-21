@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #050814;
+  color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+/* Ambient cosmic slate mesh backdrop */
+.bg-app-mesh {
+  background-color: #050814;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.14), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 85%, rgba(14, 165, 233, 0.08), transparent 60%);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* Voice Orb Animations */
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-spin-fast {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-speak-pulse {
+  0%, 100% {
+    transform: scale(0.97);
+  }
+  35% {
+    transform: scale(1.09);
+  }
+  65% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 3.8s ease-in-out infinite;
+}
+
+.animate-orb-ripple {
+  animation: orb-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-orb-ripple-delayed {
+  animation: orb-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s infinite;
+}
+
+.animate-orb-spin {
+  animation: orb-spin-fast 1.4s linear infinite;
+}
+
+.animate-orb-speak {
+  animation: orb-speak-pulse 0.85s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: center;
+  animation: eq-bounce 0.75s ease-in-out infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 0.9s step-end infinite;
+}
